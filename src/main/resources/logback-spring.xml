@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!-- 日志基路径 -->
+    <property name="LOG_PATH" value="D:/gx-elevator-maintenance-integration/logs"/>
+
+    <!-- 控制台输出（可选） -->
+    <appender name="Console" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- 失败日志（ERROR），每天一个文件夹 -->
+    <appender name="ErrorFile" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <!-- 每天生成一个文件夹，文件名 error.log -->
+            <fileNamePattern>${LOG_PATH}/%d{yyyy-MM-dd}/error.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- 只记录 ConnectionTask 的 error 日志 -->
+    <logger name="com.ilhaha.gxelevatormaintenanceintegration.task.ConnectionTask" level="ERROR" additivity="false">
+        <appender-ref ref="ErrorFile"/>
+    </logger>
+
+    <!-- 其他日志控制台输出 -->
+    <root level="INFO">
+        <appender-ref ref="Console"/>
+    </root>
+
+</configuration>

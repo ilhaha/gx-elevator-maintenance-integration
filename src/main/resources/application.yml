@@ -1,0 +1,60 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: gx-elevator-maintenance-integration
+
+  datasource:
+    url: jdbc:sqlserver://129.28.28.190:1433;databaseName=paperless_maintenance_shanxi;encrypt=false;trustServerCertificate=true
+    username: sa
+    password: yxt@abc123
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      connection-timeout: 30000
+
+mybatis-plus:
+  configuration:
+    #    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: false
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+
+logging:
+  file:
+    name: D:/gx-elevator-maintenance-integration/logs/application.log
+  level:
+    root: ERROR
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+
+connection:
+  base-url: http://tzsb.scjdglj.gxzf.gov.cn:8801/datacenter
+  login-url: ${connection.base-url}/login
+  username: szsyxtkj-wb
+  password: CE6@9MUhvLS4
+
+paperless:
+  app-id: 21A51F49-A929-4918-BF91-BEC911B97502
+  password: 3YKFYaKmOMwHM5HQJBICBSQpstQ=
+  password-salt: K6TQRd6u03BBdzBMjxqi
+  organization-type: 10
+  mt-org-fun-type: 150
+  use-org-fun-type: 160
+  mf-org-fun-type: 170
+  user-class: 300
+  special-post: 100
+  role-id: 104
+  mt-type: 15
+  emergency-rescue-code: 96333
+
